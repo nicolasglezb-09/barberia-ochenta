@@ -41,7 +41,7 @@ nav .btn{min-height:42px;padding:0 20px;color:#0b0a09}
 .stage{position:relative;aspect-ratio:960/1040;width:100%}
 .stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage img{object-fit:cover;transition:opacity .9s cubic-bezier(.16,1,.3,1);}
-.stage img,.stage canvas{-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}
+.stage img,.stage canvas{mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
 .stage canvas{opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1);cursor:grab;touch-action:pan-y}
 .stage canvas:active{cursor:grabbing}
 .stage.live canvas{opacity:1}.stage.live img{opacity:0}
@@ -166,22 +166,36 @@ const toGLB=j=>{const bin=Uint8Array.from(atob(j.buffers[0].uri.split(",")[1]),c
  v.setUint32(20+jb.length,bl,true);v.setUint32(24+jb.length,0x004E4942,true);out.set(bin,28+jb.length);return out.buffer};
 try{
  const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,1.5));
- r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
-  const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);
- // estudio oscuro con cajas de luz: el cromo refleja contraste como en una foto de producto
- const studio=new THREE.Scene();
- studio.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.MeshBasicMaterial({color:0x080706,side:THREE.BackSide})));
- for(const [x,y,z,w,h,k] of [[0,6,0,6,3,3],[-6,2.5,2,2.5,4,2.2],[6,2,3,2,3,1.4],[0,3,-6,5,1.2,1.6],[3,1,6,3,1.5,0.8],[-5,1,-2,0.8,5,2.5],[5,1,-1,0.8,5,2],[2,1.2,5,0.8,4,1.6]]){  // las tres últimas: tiras altas que dan el brillo vertical del cromo
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(1,0.96,0.9).multiplyScalar(k),side:THREE.DoubleSide}));
-  p.position.set(x,y,z);p.lookAt(0,0.6,0);studio.add(p)}
- scene.environment=pm.fromScene(studio,0.02).texture;scene.environmentIntensity=1;
- const cam=new THREE.PerspectiveCamera(20,960/1040,0.1,50);cam.position.set(3.2,1.9,4.4);cam.lookAt(0,0.62,0.08);
- const spot=new THREE.SpotLight(0xfff2e6,34,9,Math.PI/7,0.6,1.2);
- spot.position.set(0.3,3.4,0.6);spot.target.position.set(0,0.4,0.1);
- const rim=new THREE.DirectionalLight(0xc8d4ff,1.6);rim.position.set(-2,2.2,-3);
- const fill=new THREE.DirectionalLight(0xfff1e0,0.7);fill.position.set(3,1.5,3);
- scene.add(spot,spot.target,rim,fill);
+ r.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);
+ // sala oscura con suelo de madera y focos, solo para los reflejos del cromo y el cuero
+ const room=new THREE.Scene(),B=(w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);room.add(m);return m};
+ const K=(k,t=1)=>new THREE.Color(k,k*(0.93+0.07*t),k*(0.82+0.18*t));
+ B(12,.1,12,0,-.65,0,new THREE.Color(.075,.05,.036));for(let i=-9;i<10;i++)B(.03,.02,12,i*.55,-.59,0,new THREE.Color(.02,.013,.009)); // suelo
+ B(12,.1,12,0,3.4,0,K(.05));B(12,4.2,.1,0,1.4,-5,K(.05));B(12,4.2,.1,0,1.4,6,K(.07));B(.1,4.2,12,-5,1.4,0,K(.05));B(.1,4.2,12,5,1.4,0,K(.05)); // techo y paredes
+ for(const [x,z,ry] of [[-3,-4.9,0],[0,-4.9,0],[3,-4.9,0],[-4.9,-2.5,1.57],[-4.9,1,1.57],[4.9,-2.5,1.57],[4.9,1,1.57]])for(const y of [.35,2.2]){const m=B(2.2,.07,.08,x,y,z,K(.3));m.rotation.y=ry}
+ B(3,.05,2,.2,3.3,.8,K(7));B(.5,.05,.5,-2.6,3.3,-1.4,K(9,.2));B(.5,.05,.5,2.6,3.3,-1.6,K(9,.2)); // focos de techo
+ // cajas de luz: altas y que llegan casi al suelo, para que el cromo brille en vertical
+ B(.1,3.2,1.9,-4.8,1.1,2.6,K(4.2));B(.1,3.2,.35,-4.8,1.1,.6,K(3));B(.1,3.2,1.2,4.8,1.1,2.4,K(4.2,.6));B(.1,3.2,.3,4.8,1.1,.2,K(3));
+ B(2.6,2.6,.1,.6,1.5,5.8,K(2.6));B(.5,3.4,.1,-2.6,1.1,5.8,K(4,.5));B(.6,3.4,.1,3.4,1.1,5.8,K(3.4));B(5,1.5,.1,-1.6,2,-4.8,K(1.5));B(.1,1.5,4,-4.8,2,-2.6,K(1.1));B(.4,3.2,.1,-3.4,1.1,-4.8,K(3));B(.4,3.2,.1,3.4,1.1,-4.8,K(3));
+ for(const [x,z,w,d] of [[-1.4,2.6,1.5,2.2],[1.5,2.7,1.8,1.9],[3.3,1,.8,2.4],[-2.9,.3,.6,2.2]])B(w,.02,d,x,-.585,z,new THREE.Color(.8,.7,.6)); // brillos de las ventanas en el suelo
+ const cr=new THREE.WebGLCubeRenderTarget(512,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+ new THREE.CubeCamera(.1,20,cr).update(r,room);
+ scene.environment=pm.fromCubemap(cr.texture).texture;scene.environmentIntensity=1;
+ const cam=new THREE.PerspectiveCamera(35,960/1040,0.1,50);cam.position.set(1.5,1.46,2.1);cam.lookAt(-0.02,0.545,0.1); // mismo ángulo que la foto
+ const key=new THREE.DirectionalLight(0xfff4e8,1.7);key.position.set(.6,3,1.6);
+ const rim=new THREE.DirectionalLight(0xf2f3ff,1.0);rim.position.set(-2.4,2,-2.2);
+ scene.add(key,rim);
+ // suelo de madera que se funde con el fondo de la página (quieto: solo gira el sillón)
+ {const c=document.createElement("canvas");c.width=c.height=1024;const g=c.getContext("2d");let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647;
+  for(let i=0;i<13;i++){const x=i*79;for(let y=-R()*400;y<1024;){const h=300+R()*380,t=.75+R()*.5;g.fillStyle=`rgb(${66*t},${39*t},${24*t})`;g.fillRect(x,y,79,h);
+   g.save();g.beginPath();g.rect(x,y,79,h);g.clip();for(let k=0;k<46;k++){g.strokeStyle=`rgba(${R()<.6?"18,8,4":"150,92,56"},${.05+R()*.16})`;g.lineWidth=.6+R()*2;const a=x+R()*79,w=(R()-.5)*14;g.beginPath();g.moveTo(a,y);g.bezierCurveTo(a+w,y+h*.3,a-w,y+h*.7,a+w*.4,y+h);g.stroke()}g.restore();
+   g.fillStyle="rgba(6,3,2,.9)";g.fillRect(x,y,79,2);g.fillRect(x,y,2,h);y+=h}}
+  g.globalCompositeOperation="destination-in";const f=g.createRadialGradient(512,512,60,512,512,505);f.addColorStop(0,"rgba(0,0,0,.9)");f.addColorStop(.35,"rgba(0,0,0,.62)");f.addColorStop(.7,"rgba(0,0,0,.16)");f.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=f;g.fillRect(0,0,1024,1024);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.45,2.45),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,color:new THREE.Color(2.6,2.5,2.45)}));
+  m.rotation.set(-Math.PI/2,0,.45);m.position.set(0,-.001,0);scene.add(m)}
  const pivot=new THREE.Group();scene.add(pivot);
  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(stage);size();
@@ -191,18 +205,21 @@ try{
  canvas.addEventListener("pointermove",e=>{if(down===null)return;const d=(e.clientX-down)/stage.clientWidth*4;down=e.clientX;angle+=d;vel=d});
  const up=()=>{down=null};canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
  canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")vel=-0.08;if(e.key==="ArrowRight")vel=0.08});
- const leather=new THREE.MeshPhysicalMaterial({color:0x111111,roughness:0.42,clearcoat:0.7,clearcoatRoughness:0.22,envMapIntensity:0.8,vertexColors:true});
  fetch("chair.json").then(x=>x.json()).then(j=>new GLTFLoader().parse(toGLB(j),"",g=>{
   const m=g.scene;m.rotation.y=Math.PI;
+  const P={Leather:{color:0x161616,roughness:.4,envMapIntensity:1.1},Chrome:{color:0xe9e9ea,roughness:.045,metalness:1,envMapIntensity:1.25},Shell:{color:0xe6e3dc,roughness:.25,envMapIntensity:.9},Rubber:{color:0x0c0c0d,roughness:.5},Blue:{color:0x061a66,roughness:.35}};
+  // cada punto refleja la sala desde su sitio (si no, las caras planas de cromo salen de un solo color)
+  const local=sh=>{sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;").replace("#include <project_vertex>","#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;");
+   sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;").replace("#include <envmap_physical_pars_fragment>",THREE.ShaderChunk.envmap_physical_pars_fragment.replace("reflectVec = inverseTransformDirection( reflectVec, viewMatrix );",
+    "reflectVec = inverseTransformDirection( reflectVec, viewMatrix );\nvec3 pa=(vec3(4.75,3.9,5.75)-vWP)/reflectVec,pb=(vec3(-4.75,0.,-4.75)-vWP)/reflectVec,pm=max(pa,pb);reflectVec=vWP+reflectVec*min(min(pm.x,pm.y),pm.z)-vec3(0.,.6,0.);"))};
   m.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;
-   if(n==="ShadowFloor"){o.material=new THREE.MeshBasicMaterial({map:o.material.map,transparent:true,depthWrite:false,color:0x000000});o.position.y+=0.001}
-   else if(n==="Leather")o.material=leather;
-   else if(n==="Chrome"){o.material.metalness=1;o.material.roughness=0.05;o.material.envMapIntensity=1}
-   else if(n==="BlackEnamel"){o.material.roughness=0.12}
-   else if(n==="Cream"){o.material.color.set(0xd6ccba);o.material.envMapIntensity=0.5}});
+   if(n==="ShadowFloor"){o.material=new THREE.MeshBasicMaterial({map:o.material.map,transparent:true,depthWrite:false,color:0x000000});o.position.y+=0.002;o.renderOrder=1}
+   else o.material=new THREE.MeshStandardMaterial({...P[n],vertexColors:true,side:n==="Shell"?THREE.DoubleSide:THREE.FrontSide});if(n!=="ShadowFloor")o.material.onBeforeCompile=local});
   pivot.add(m);
-  const clock=new THREE.Clock();let first=true;
-  const loop=()=>{requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),0.05);if(!visible&&!first)return;
+  const clock=new THREE.Clock();let first=true,nf=0,tf=0;
+  const loop=()=>{requestAnimationFrame(loop);const raw=clock.getDelta(),dt=Math.min(raw,0.05);if(!visible&&!first)return;
+   // si el móvil va justo (menos de ~45 fps de media), baja la resolución del 3D en vez de ir a tirones
+   if(raw<0.4){nf++;tf+=raw}if(nf===40){if(tf/nf>0.022&&r.getPixelRatio()>0.8){r.setPixelRatio(Math.max(0.8,r.getPixelRatio()*0.75));size()}nf=tf=0}
    if(down===null){vel*=0.93;angle+=vel+(still?0:dt*0.18)}
    pivot.rotation.y=angle+(still?0:scrollY*0.0015);
    r.render(scene,cam);if(first){first=false;stage.classList.add("live")}};
