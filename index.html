@@ -2,230 +2,183 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbería Ochenta</title>
-<meta name="claude:search" content="Web de muestra de una barbería premium en Madrid. La portada tiene un sillón de barbero clásico en 3D bajo un foco que gira al arrastrarlo o al hacer scroll. Debajo, carta de servicios con precios, equipo, horario y reserva por WhatsApp. Estilo oscuro: negro, hueso y champán con letra serif elegante.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b0a09;--bg2:#13110f;--ink:#ece6dc;--mute:#a8a093;--gold:#c9a46a;--line:#2a2622}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:#3a332a var(--bg)}
-::selection{background:var(--gold);color:#0b0a09}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;caret-color:var(--gold)}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(38px,5.5vw,64px)}
-h1 i,h2 i{color:var(--gold)}
-a{color:inherit;text-underline-offset:4px}
-img{max-width:100%;display:block}
-.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border:1px solid var(--gold);background:var(--gold);color:#0b0a09;font-weight:700;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1),color .3s}
-.btn:hover{background:#dbb97f}
-.btn.ghost{background:transparent;color:var(--ink);border-color:#4a433a}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-a:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-nav{position:sticky;top:0;z-index:5;background:rgba(11,10,9,.88);border-bottom:1px solid var(--line)}
-nav .in{display:flex;align-items:center;gap:24px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
-nav b{font:400 28px "Instrument Serif",Georgia,serif;margin-right:auto}
-nav a{text-decoration:none;color:var(--mute);padding:10px 2px;transition:color .2s}
-nav a:hover{color:var(--ink)}
-nav .btn{min-height:42px;padding:0 20px;color:#0b0a09}
-@media(max-width:720px){nav .lk{display:none}}
-
-.hero{padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px);background:var(--bg)}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(56px,8.4vw,120px);margin:0 0 24px}
-.hero p{font-size:18px;color:var(--mute);max-width:34ch;margin:0 0 36px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.stage{position:relative;aspect-ratio:960/1040;width:100%}
-.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage img{object-fit:cover;transition:opacity .9s cubic-bezier(.16,1,.3,1);}
-.stage img,.stage canvas{mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
-.stage canvas{opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1);cursor:grab;touch-action:pan-y}
-.stage canvas:active{cursor:grabbing}
-.stage.live canvas{opacity:1}.stage.live img{opacity:0}
-.hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:14px;color:var(--mute);opacity:0;transition:opacity .6s .6s;white-space:nowrap}
-.stage.live .hint{opacity:1}
-@media(max-width:820px){.hero .in{grid-template-columns:1fr}.stage{order:-1;max-width:520px;margin:0 auto -2%}}
-
-.serv .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,6vw,96px)}
-@media(max-width:820px){.serv .in{grid-template-columns:1fr}}
-.serv p{color:var(--mute);font-size:18px;max-width:32ch;margin:20px 0 0}
-ul{list-style:none;margin:0;padding:0}
-.menu li{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;align-items:baseline;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
-.menu h3{font-size:30px}
-.menu hr{border:0;border-bottom:1px dotted #4a443c;margin:0}
-.menu .p{font:400 30px "Instrument Serif",Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
-.menu small{grid-column:1/-1;color:var(--mute);font-size:15px}
-
-.team{background:var(--bg2)}
-.team .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,6vw,96px)}
-@media(max-width:820px){.team .in{grid-template-columns:1fr}}
-.team p{color:var(--mute);font-size:18px;max-width:32ch;margin:20px 0 0}
-.crew li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:26px 0;border-bottom:1px solid var(--line)}
-.crew h3{font-size:clamp(40px,5vw,56px)}
-.crew span{color:var(--mute)}
-.crew a{color:var(--gold);font-weight:700;text-decoration:none;padding:10px 0}
-.crew a:hover{text-decoration:underline}
-
-.info .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(40px,6vw,96px)}
-.info h2{margin-bottom:28px}
-table{border-collapse:collapse;width:100%;font-size:17px;font-variant-numeric:tabular-nums}
-td{padding:12px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
-tr.today td{color:var(--gold)}
-.info p{font-size:18px;margin:0 0 12px}
-.demo{font-size:13px;color:var(--mute)}
-.book{text-align:center;background:radial-gradient(ellipse at 50% 0%,#2a2117 0%,var(--bg) 70%)}
-.book h2{font-size:clamp(44px,7vw,100px)}
-.book p{color:var(--mute);font-size:18px;margin:20px auto 36px;max-width:40ch}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);padding:32px max(5vw,16px)}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbería Ochenta · Cita previa en Madrid</title>
+<meta name="description" content="Barbería Ochenta, Madrid. Corte 18 €, Degradado 20 €, Barba 14 €, Corte y barba 30 €, Corte niño 14 €. Elige barbero y hora y pide tu cita por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://nicolasglezb-09.github.io/barberia-ochenta/">
+<meta property="og:title" content="Barbería Ochenta"><meta property="og:description" content="Elige corte, barbero y hora. La cita, a un mensaje."><meta property="og:image" content="https://nicolasglezb-09.github.io/barberia-ochenta/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fuentes/instrument.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// ¿puede este móvil u ordenador con el 3D sin ir a tirones? Si no, el recorrido sale con fotos fijas (?3d lo fuerza)
+{const d=document.documentElement;let ok=!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData);
+if(ok)try{const c=document.createElement("canvas").getContext("webgl2",{failIfMajorPerformanceCaveat:!/[?&]3d/.test(location.search)});ok=!!c;c&&c.getExtension("WEBGL_lose_context")?.loseContext()}catch(e){ok=false}d.classList.add("js",ok?"tresd":"fijo")}
+</script>
+<style>@font-face{font-family:"Instrument Serif";src:url(fuentes/instrument.woff2) format("woff2");font-display:swap}@font-face{font-family:"Instrument Serif";src:url(fuentes/instrument-italica.woff2) format("woff2");font-style:italic;font-display:swap}@font-face{font-family:Manrope;src:url(fuentes/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}:root{color-scheme:dark;--fondo:#0b0a09;--fondo2:#13110f;--hueso:#ece6dc;--gris:#a8a093;--oro:#c9a46a;--linea:#2a2622;--borde:#4a433a;--tinta:#1a1612;--serif:"Instrument Serif",Georgia,serif;--lado:max(5vw,18px);--barra:0px}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:#3a332a var(--fondo);-webkit-text-size-adjust:100%}::selection{background:var(--oro);color:var(--fondo)}body{margin:0;background:var(--fondo);color:var(--hueso);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;caret-color:var(--oro);-webkit-tap-highlight-color:transparent}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em;text-wrap:balance}h1{font-size:clamp(58px,8.4vw,120px)}h2{font-size:clamp(46px,6.4vw,88px);line-height:.98}h3{font-size:30px}h1 i,h2 i{color:var(--oro)}p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}p{text-wrap:pretty}ul,ol{list-style:none}fieldset{border:0}a{color:inherit;text-underline-offset:4px}img{max-width:100%;display:block;height:auto}button,input{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--oro);outline-offset:4px}.saltar{position:absolute;left:-999px;z-index:30;background:var(--oro);color:var(--fondo);padding:12px 20px}.saltar:focus{left:12px;top:12px}.ancho{max-width:1240px;margin-inline:auto}.banda{padding:clamp(76px,10vw,150px) var(--lado)}.cab p{color:var(--gris);font-size:18px;max-width:36ch;margin-top:18px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid var(--oro);background:var(--oro);color:var(--fondo);font-weight:700;text-align:center;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s}.btn:active{transform:translateY(1px)}.hueco{background:none;color:var(--hueso);border-color:var(--borde)}@media (hover:hover){.btn:hover{background:#dbb97f}.hueco:hover{background:none;border-color:var(--oro);color:var(--oro)}}.cta{display:flex;flex-wrap:wrap;gap:12px}.nav{position:sticky;top:0;z-index:20;height:64px;margin-bottom:-64px;background:#0b0a09db;border-bottom:1px solid rgba(255,255,255,.07)}.fila{display:flex;align-items:center;gap:26px;height:100%;max-width:calc(1240px + 2*var(--lado));margin:auto;padding-inline:var(--lado)}.nav a{text-decoration:none}.marca{font:400 30px/1 var(--serif)}.enlaces{display:flex;gap:26px;margin-left:auto}.enlaces a{color:var(--gris);padding:12px 2px;transition:color .2s}.enlaces a:hover{color:var(--hueso)}.nav .btn{min-height:44px;padding:0 20px}.estado{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gris);min-height:44px;white-space:nowrap}.poste{position:relative;flex:none;width:10px;height:24px;overflow:hidden;border-block:3px solid var(--oro);background:var(--hueso)}.poste b{position:absolute;inset:-26px 0 0;background:repeating-linear-gradient(135deg,#b3352c 0 4px,#ece6dc 4px 8px,#2c4f86 8px 12px,#ece6dc 12px 16px);animation:poste 1.5s linear infinite paused}.abierto .poste b{animation-play-state:running}.abierto{color:var(--hueso)}@keyframes poste{to{transform:translateY(22.63px)}}@media (hover:hover) and (min-width:900px){.nav{background:linear-gradient(#181512a8,#0b0a0980);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px #ffffff17}}.viaje{display:grid}.viaje>*{grid-area:1/1}.encima{position:relative;z-index:1}.escena{display:none;position:sticky;top:0;align-self:start;height:100vh;height:100lvh;overflow:hidden;background:radial-gradient(60% 55% at 72% 46%,rgba(120,84,48,.13),transparent 70%)}.escena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s cubic-bezier(.16,1,.3,1);cursor:grab;touch-action:pan-y;outline-offset:-6px}.escena canvas:active{cursor:grabbing}.viva canvas{opacity:1}.velo{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:linear-gradient(90deg,#0b0a09f0 6%,#0b0a09a8 32%,#0b0a0900 52%),linear-gradient(0deg,var(--fondo),rgba(11,10,9,0) 20%)}.portada{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,56px);align-items:center;min-height:100vh;min-height:100svh;max-width:calc(1240px + 2*var(--lado));margin:auto;padding:80px var(--lado) 36px}.dicho>p{font-size:18px;color:var(--gris);max-width:34ch;margin:24px 0 34px}.dicho .proximo{font-size:16px;margin:26px 0 0;min-height:1.6em;max-width:none}.proximo a{color:var(--hueso);font-weight:600;text-decoration-color:var(--oro)}.marco{position:relative;aspect-ratio:960/1040;max-height:calc(100vh - 116px);width:100%}.marco img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;transition:opacity 1s .2s;-webkit-mask:linear-gradient(#000 88%,transparent 99%),linear-gradient(90deg,transparent 1%,#000 18%,#000 82%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 88%,transparent 99%) intersect,linear-gradient(90deg,transparent 1%,#000 18%,#000 82%,transparent 99%)}.escena.viva+.encima .marco img{opacity:0}.mando{display:none;position:absolute;right:var(--lado);bottom:34px;align-items:center;gap:16px;font-size:14px;color:var(--gris)}.mando button{min-height:44px;padding:0 18px;color:var(--hueso);border:1px solid rgba(255,255,255,.16);background:linear-gradient(#ffffff1c,#ffffff08);box-shadow:inset 0 1px #fff3}.mando button:hover,.mando [aria-pressed=true]{border-color:var(--oro);color:var(--oro)}.cita45{padding:clamp(60px,8vw,110px) var(--lado)}.pin{max-width:1240px;margin:auto}.reloj,.regla{display:none}.pasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:36px}.pasos img{margin-bottom:16px}.pasos .min{font-size:14px;color:var(--oro);font-weight:600}.pasos h3{margin:4px 0 8px}.pasos p{color:var(--gris)}.pasos .btn{margin-top:20px;padding:0 14px}html:not(.js) :is(.ficha,.tarjeta,.flechas,.elige,.mando,.proximo){display:none}@media (max-width:599px),(max-width:899px) and (min-height:481px){.pasos{grid-template-columns:1fr;gap:26px}.pasos li{display:grid;grid-template-columns:38% 1fr;gap:18px;align-items:center}.pasos img{margin:0}}.tresd .escena{display:block}.tresd .encima{pointer-events:none}.tresd .encima :is(a,button){pointer-events:auto}.tresd .escena.viva+.encima .mando{display:flex}.tresd .cita45{height:412vh;height:412lvh;padding:0}.tresd .pin{position:sticky;top:0;height:100vh;height:100svh;max-width:calc(1240px + 2*var(--lado));padding:104px var(--lado) 48px;display:flex;flex-direction:column}.tresd .pin h2{font-size:clamp(34px,3.6vw,52px)}.tresd .guion{margin:auto 0;width:min(430px,42%);min-width:340px}.tresd .reloj{display:block;font:400 clamp(92px,12.4vw,186px)/.8 var(--serif);letter-spacing:-.02em;margin:0 0 26px -.07em;white-space:nowrap}.reloj span{display:inline-block;width:.47em;text-align:center}.reloj .p{width:.2em}.tresd .regla{display:block;position:relative;height:12px;margin-bottom:30px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--borde) 0 1px,transparent 1px calc(100%/45)) 0 100%/100% 6px no-repeat,repeating-linear-gradient(90deg,#8a7a63 0 1px,transparent 1px calc(100%/9))}.regla i{position:absolute;inset:0;border-left:2px solid var(--oro)}.tresd .pasos{display:grid;grid-template-columns:1fr;gap:0;margin:0}.tresd .pasos li{display:block;grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}.tresd .pasos li.si{opacity:1;transform:none;transition:opacity .5s .16s,transform .7s .16s cubic-bezier(.16,1,.3,1)}.tresd .pasos img{display:none}.tresd .pasos h3{font-size:clamp(38px,3.6vw,50px);margin:6px 0 10px}.tresd .pasos p{font-size:18px;color:#c4bcae;max-width:36ch}.tresd .pasos li:not(.si) .btn{visibility:hidden}.serv .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:44px clamp(32px,7vw,110px)}.visor{position:relative;aspect-ratio:4/5;max-width:420px;overflow:hidden;background:var(--fondo2)}.visor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.visor .si{opacity:1}.carta{grid-column:2;grid-row:1/3}.carta a{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;align-items:baseline;gap:2px 14px;padding:24px 0;border-bottom:1px solid var(--linea);text-decoration:none}.carta h3{font-size:clamp(30px,3vw,40px);transition:color .25s}.carta hr{border:0;border-bottom:1px dotted #5b5348;margin:0;width:100%}.carta b{font:400 clamp(30px,3vw,40px)/1 var(--serif);color:var(--oro)}.carta small{font:400 15px Manrope,sans-serif;color:var(--gris)}.carta span{grid-column:1/-1;color:var(--gris)}.carta em{font-style:normal;color:var(--hueso);white-space:nowrap;margin-left:6px}.mini{display:none}@media (hover:hover){.carta a:hover h3{color:var(--oro)}}@media (min-width:900px){.reserva .dias{display:grid;grid-template-columns:repeat(7,1fr);overflow:visible;margin:0;padding:0;-webkit-mask:none;mask:none}.dias span{height:82px}.dias b{font-size:30px}}.cortes{padding-block:clamp(30px,5vw,70px) clamp(76px,10vw,140px)}.cortes .cab{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-inline:var(--lado);max-width:calc(1240px + 2*var(--lado))}.flechas{display:flex;gap:10px}.flechas button{width:52px;height:52px;border:1px solid var(--borde);display:grid;place-items:center}.flechas button:hover{border-color:var(--oro);color:var(--oro)}.flechas svg{width:20px}.tira{display:flex;gap:clamp(12px,1.7vw,24px);margin-top:36px;padding-inline:max(var(--lado),calc((100vw - 1240px)/2));scroll-padding-inline:max(var(--lado),calc((100vw - 1240px)/2));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.tira::-webkit-scrollbar,.balda::-webkit-scrollbar,.dias::-webkit-scrollbar{display:none}.tira li{flex:0 0 min(74vw,380px);scroll-snap-align:start}.tira img{width:100%;aspect-ratio:3/4;object-fit:cover}.tira h3{margin:18px 0 12px;font-size:28px}.elige{min-height:46px;padding:0 18px;border:1px solid var(--borde);font-weight:600;transition:background .25s,color .25s,border-color .25s}.elige:hover{border-color:var(--oro);color:var(--oro)}.elige[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:var(--fondo)}.apuntado{padding-inline:var(--lado);margin-top:22px;min-height:1.6em}.apuntado a{color:var(--oro);font-weight:600}.equipo{background:var(--fondo2)}.equipo .cab,.tienda .cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:18px 40px}.gente{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);margin-top:48px}.gente img{width:100%;aspect-ratio:4/5;object-fit:cover}.gente h3{font-size:clamp(38px,4vw,54px);margin-top:20px}.gente p{color:var(--gris)}.gente .libre{color:var(--hueso);min-height:3.2em;margin:2px 0 14px}.balda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px}.balda img{width:100%;aspect-ratio:4/5;object-fit:cover}.balda div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:20px 22px 0 0}.balda b{font:400 30px/1 var(--serif);color:var(--oro)}.balda p{grid-column:1/-1;color:var(--gris);min-height:1.6em}.balda .elige{justify-self:start;grid-column:1/-1;margin-top:12px}.reserva{background:radial-gradient(ellipse at 50% 0%,#2a2117 0%,var(--fondo) 62%)}.reserva>.ancho{display:grid;grid-template-columns:minmax(0,7fr) minmax(320px,410px);gap:clamp(36px,6vw,96px);align-items:start}.reserva .cab{grid-column:1/-1}.reserva h2{font-size:clamp(46px,7vw,100px)}.ficha{display:grid;gap:38px}legend{font:400 30px/1.1 var(--serif);padding:0;margin-bottom:16px}.op{display:flex;flex-wrap:wrap;gap:10px}.op label,.dias label{position:relative;cursor:pointer}.ficha input[type=radio],.ficha input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.op span{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 18px;border:1px solid var(--borde);font-weight:600;line-height:1.3;transition:background .2s,color .2s,border-color .2s}.op small{font-size:14px;font-weight:400;color:var(--gris)}.op .mas span{border-style:dashed}.quien span{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}.quien img{width:40px;height:40px;object-fit:cover;margin-left:-8px}.horas h3{font:600 15px/1 Manrope,sans-serif;letter-spacing:0;color:var(--gris);margin:0 0 12px}.horas h3:not(:first-child){margin-top:22px}.horas span{min-width:78px;min-height:48px;padding:6px 14px;align-items:center;font-variant-numeric:tabular-nums}.dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--lado)) 0;padding-inline:var(--lado) 24px;scroll-padding-inline:var(--lado);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--lado),#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--lado),#000 calc(100% - 40px),transparent)}.dias label{flex:0 0 76px;scroll-snap-align:start}.dias span{display:grid;justify-items:center;align-content:center;gap:3px;height:98px;border:1px solid var(--borde);font-size:14px;line-height:1.2;color:var(--gris);transition:background .2s,color .2s,border-color .2s}.dias b{font:400 34px/1 var(--serif);color:var(--hueso)}.dias :disabled{cursor:default}.dias :disabled+span{border-color:var(--linea)}.dias :disabled+span b{color:#6f675b;text-decoration:line-through;text-decoration-thickness:1px}.ficha input:checked+span{background:var(--oro);border-color:var(--oro);border-style:solid;color:var(--fondo)}.ficha input:checked+span :is(small,b){color:var(--fondo)}.ficha input:focus-visible+span{outline:2px solid var(--hueso);outline-offset:3px}@media (hover:hover){.ficha input:not(:disabled):hover+span{border-color:var(--oro)}}.nombre{display:grid;gap:12px;font:400 30px/1.1 var(--serif)}.nombre input{font:400 17px Manrope,sans-serif;min-height:54px;padding:0 16px;max-width:380px;width:100%;background:#00000040;border:1px solid var(--borde)}.nombre input::placeholder{color:#8d8577}.siempre{justify-self:start;text-align:left;min-height:56px;padding:10px 20px;border:1px solid var(--oro);color:var(--oro);font-weight:600}.tarjeta{position:sticky;top:88px;background:#ece6dc;color:var(--tinta);padding:26px 28px 24px;--y:104px;-webkit-mask:radial-gradient(10px at 0 var(--y),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(10px at 100% var(--y),#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(10px at 0 var(--y),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(10px at 100% var(--y),#0000 97%,#000) 100% 0/51% 100% no-repeat}.membrete{display:flex;justify-content:space-between;align-items:center;height:78px;margin:-0px 0 0;padding-bottom:26px;border-bottom:1.5px dashed #b9ad98;font-size:14px;color:#5f5547}.membrete b{font:400 38px/1 var(--serif);color:var(--tinta)}.cuando{padding-top:24px;font-size:17px;font-weight:600}.cuando strong{display:block;font:400 104px/.86 var(--serif);letter-spacing:-.02em;margin:8px 0 12px -.03em}.aviso{font-size:15px;color:#8c2f22;font-weight:600}.aviso:not(:empty){margin:-2px 0 12px}.tarjeta dl div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-top:1px solid #d3c9b6;font-size:15.5px}.tarjeta dt{color:#5f5547;flex:none}.tarjeta dd{text-align:right;font-weight:600}.tarjeta dd button{font-weight:500;text-decoration:underline;min-height:28px;padding:0 0 0 8px;color:#5f5547}.total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 18px;border-top:1.5px solid var(--tinta);font-size:15.5px}.total b{font:400 38px/1 var(--serif)}.tarjeta .btn{width:100%;background:var(--tinta);border-color:var(--tinta);color:#ece6dc}.tarjeta .btn:hover{background:#33291f}.tarjeta .hueco{background:none;color:var(--tinta);border-color:#8d8069}.tarjeta .hueco:hover{background:#dfd6c5}.nota{font-size:14px;line-height:1.45;color:#5f5547;margin-top:12px}.hecho{margin-top:18px;padding-top:16px;border-top:1px solid #d3c9b6;font-size:15px}.hecho blockquote{white-space:pre-line;background:#dcf3cf;padding:12px 14px;margin:10px 0 14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.donde>.ancho{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5.2fr) minmax(0,3.4fr);gap:clamp(24px,4.4vw,68px);align-items:end}.donde img{width:100%;object-fit:cover}.farol{align-self:stretch}.farol img{height:100%}.local img{aspect-ratio:4/5}.dir{font-size:20px;margin:18px 0 24px}.sitio table{width:100%;border-collapse:collapse;margin-top:38px;font-size:17px;font-variant-numeric:tabular-nums}caption{text-align:left;font:400 30px/1.1 var(--serif);margin-bottom:8px}th,td{padding:10px 0;border-bottom:1px solid var(--linea);font-weight:400;text-align:left}td{text-align:right}.hoy>*{color:var(--oro)}.avisos{color:var(--gris);margin-top:16px;font-size:15px}figcaption{color:var(--gris);margin-top:16px}.dudas{background:var(--fondo2)}.dudas .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,7vw,110px)}summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;font:400 clamp(24px,2.2vw,30px)/1.15 var(--serif);cursor:pointer;list-style:none;border-bottom:1px solid var(--linea)}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 28px/1 Manrope,sans-serif;color:var(--oro)}details[open] summary{border-color:transparent}details[open] summary:after{content:"\2013"}details p{color:var(--gris);font-size:17px;max-width:58ch;padding:0 0 24px;border-bottom:1px solid var(--linea)}.pie{border-top:1px solid var(--linea);font-size:14px;color:var(--gris);padding:30px var(--lado) calc(30px + var(--barra) + env(safe-area-inset-bottom))}.pie .ancho{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}.barra{display:none}@media (max-width:1099px){.enlaces{gap:18px}.enlaces a:nth-child(n+4){display:none}}@media (max-width:599px),(max-width:899px) and (min-height:481px){:root{--barra:74px}.enlaces,.nav .btn{display:none}.nav{height:58px;margin-bottom:-58px;background:#0b0a09f2}.estado{margin-left:auto}.portada{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:58px var(--lado) calc(var(--barra) + 18px)}h1{font-size:58px;font-size:clamp(44px,7.6svh,58px)}h1 i{display:block}.marco{order:-1;flex:1 1 34vh;flex-basis:34svh;min-height:200px;max-height:560px;aspect-ratio:auto;width:auto;margin:-8px calc(-1*var(--lado)) -12px}.dicho>p{margin:0;padding-top:12px;font-size:17px;line-height:1.5}.dicho>p:not(.proximo){overflow:hidden;max-height:clamp(12px,calc((100svh - 600px)*99),220px)}.dicho .cta{display:none}.dicho .proximo{margin:0;line-height:1.6}.mando{position:relative;inset:auto;order:-1;align-self:flex-end;height:0;align-items:flex-start;z-index:1}.mando span{display:none}.velo{background:linear-gradient(0deg,var(--fondo) 14%,rgba(11,10,9,.93) 34%,rgba(11,10,9,.5) 48%,rgba(11,10,9,0) 60%)}.escena{background:radial-gradient(90% 40% at 50% 30%,rgba(120,84,48,.13),transparent 70%)}.tresd .pin{display:grid;grid-template-columns:auto 1fr;align-content:end;padding:72px var(--lado) calc(var(--barra) + 18px)}.tresd .pin h2{grid-area:1/2;place-self:end;font-size:25px;margin-bottom:12px}.tresd .guion{display:contents}.tresd :is(.regla,.pasos){grid-column:1/-1}.tresd .reloj{font-size:84px;font-size:clamp(54px,10svh,84px);margin-bottom:clamp(8px,1.7svh,14px)}.tresd .regla{margin-bottom:clamp(8px,1.7svh,14px)}.tresd .pasos h3{font-size:clamp(28px,4.1svh,34px);margin:0 0 4px}.tresd .pasos p{font-size:16.5px;line-height:1.5;max-width:none}.tresd .pasos .btn{display:none}.serv .ancho{display:block}.visor{display:none}.carta{margin-top:30px}.carta a{grid-template:1fr auto auto 1fr/84px auto minmax(12px,1fr) auto;column-gap:16px;padding:14px 0}.carta :is(h3,hr,b){grid-row:2}.mini{display:block;width:84px;height:104px;object-fit:cover;grid-area:1/1/5/2}.carta h3,.carta b{font-size:28px}.carta a span{grid-area:3/2/4/-1;line-height:1.45}.carta em{display:block;margin:0}.flechas{display:none}.equipo .cab,.tienda .cab,.dudas .ancho,.donde>.ancho,.reserva>.ancho{grid-template-columns:minmax(0,1fr)}.equipo .cab,.tienda .cab{gap:0}.gente{grid-template-columns:1fr;gap:28px}.gente li{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center}.gente h3{margin:0 0 2px;font-size:42px}.gente .libre{min-height:0;margin:8px 0 14px}.gente .btn{padding:0 16px;min-height:48px}.balda{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--lado));padding-inline:var(--lado);scroll-padding-inline:var(--lado);overscroll-behavior-x:contain}.balda li{flex:0 0 74vw;scroll-snap-align:start}.dias{margin-inline:calc(-1*var(--lado))}.tarjeta{position:static}.reserva>.ancho{gap:40px}.farol img{height:auto;aspect-ratio:1/1;object-position:50% 0}.donde>.ancho{gap:40px}.local{max-width:520px}.barra{position:fixed;z-index:19;inset:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#100e0cfa;border-top:1px solid rgba(255,255,255,.09);transition:transform .35s cubic-bezier(.16,1,.3,1)}.barra a:first-child{display:grid;place-items:center;padding:0 20px;border:1px solid var(--borde);text-decoration:none;font-weight:600}.barra .btn{padding:0 14px}.barra.fuera{transform:translateY(110%)}}@media (max-width:359px){.carta a{grid-template-columns:60px auto minmax(8px,1fr) auto;column-gap:12px}.mini{width:60px;height:80px}}@media (min-width:560px) and (max-width:899px) and (min-height:481px){.marco{max-height:none}h1 i{display:inline}.tira li,.balda li{flex-basis:320px}.gente li{grid-template-columns:240px 1fr}.tresd .guion{max-width:560px}}@media (min-width:600px) and (max-height:480px){h1{font-size:54px}h2{font-size:46px}.portada{padding-top:72px}.dicho>p{margin:12px 0 18px}.dicho .proximo{margin-top:14px}.mando{bottom:12px}.tresd .pin{padding:72px var(--lado) 14px}.tresd .pin h2{display:none}.tresd .reloj{font-size:76px;margin-bottom:14px}.tresd .regla{margin-bottom:14px}.tresd .pasos h3{font-size:32px}.tresd .pasos p{font-size:16px;line-height:1.45}.tresd .pasos .btn{display:none}}@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.gente img,.tira img,.farol img,.local img{animation:asentar linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes asentar{0%{clip-path:inset(9% 5%)}to{clip-path:inset(0)}}}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
 </head>
 <body>
-<nav><div class="in"><b>Ochenta</b><a class="lk" href="#servicios">Servicios</a><a class="lk" href="#equipo">Equipo</a><a class="lk" href="#horario">Horario</a><a class="btn" href="#reservar">Reservar</a></div></nav>
+<a class="saltar" href="#servicios">Ir a los precios</a>
+<nav class="nav" aria-label="Principal"><div class="fila">
+ <a class="marca" href="#inicio">Ochenta</a>
+ <a class="estado" href="#donde"><i class="poste" aria-hidden="true"><b></b></i><span id="estado">Ver horario</span></a>
+ <span class="enlaces"><a href="#servicios">Precios</a><a href="#cortes">Cortes</a><a href="#equipo">Equipo</a><a href="#tienda">Para casa</a></span>
+ <a class="btn" href="#reservar">Reservar</a>
+</div></nav>
 
-<header class="hero band"><div class="in">
- <div>
-  <h1>El corte que <i>se nota.</i></h1>
-  <p>Degradados a medida, barba a navaja y toalla caliente. 45 minutos solo para ti, siempre con cita.</p>
-  <div class="cta"><a class="btn" href="#reservar">Reservar cita</a><a class="btn ghost" href="#servicios">Ver precios</a></div>
- </div>
- <div class="stage" id="stage">
-  <img src="poster.webp" alt="Sillón de barbero clásico de cuero negro, blanco y cromo bajo un foco" width="960" height="1040">
-  <canvas id="c" tabindex="0" aria-label="Sillón de barbero. Arrastra o usa las flechas para girarlo." role="img"></canvas>
-  <span class="hint">Arrastra para girar el sillón</span>
- </div>
-</div></header>
+<main>
+<div class="viaje">
+ <div class="escena" id="escena"><canvas id="lienzo" tabindex="0" role="img" aria-label="Sillón de barbero en 3D. Arrastra o usa las flechas para girarlo."></canvas><div class="velo" id="velo"></div></div>
+ <div class="encima">
+  <header class="portada" id="inicio">
+   <div class="dicho">
+    <h1>El corte que <i>se nota.</i></h1>
+    <p>Degradados a medida, barba a navaja y toalla caliente. 45 minutos solo para ti.</p>
+    <div class="cta"><a class="btn" href="#reservar">Reservar cita</a><a class="btn hueco" href="#servicios">Ver precios</a></div>
+    <p class="proximo" id="proximo"></p>
+   </div>
+   <div class="marco" id="marco"><img src="poster.webp" width="960" height="1040" fetchpriority="high" alt="Sillón de barbero clásico de cuero negro, blanco y cromo bajo un foco"></div>
+   <div class="mando"><span>Arrastra para girarlo</span><button type="button" id="reclinar" aria-pressed="false">Reclinar</button></div>
+  </header>
 
-<section class="serv band" id="servicios"><div class="in">
- <div>
-  <h2>Servicios <i>y precios</i></h2>
-  <p>Precio cerrado y sin prisas. Cada corte incluye lavado, peinado y producto.</p>
+  <section class="cita45" id="cita" aria-labelledby="t-cita"><div class="pin">
+   <h2 id="t-cita">Tus 45 <i>minutos</i></h2>
+   <div class="guion">
+    <p class="reloj" id="reloj" aria-hidden="true">17:00</p>
+    <div class="regla" aria-hidden="true"><i id="aguja"></i></div>
+    <ol class="pasos">
+     <li><img src="pasos/1.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Sillón de barbero de cuero negro y cromo, listo para sentarse"><div><span class="min">Minuto 0</span><h3>Te sientas</h3><p>Primero hablamos: qué llevas, qué quieres y cuánto tiempo le dedicas por la mañana.</p></div></li>
+     <li><img src="pasos/2.webp" width="800" height="1000" loading="lazy" decoding="async" alt="El sillón visto por detrás, elevado sobre su columna"><div><span class="min">Minuto 5</span><h3>El corte</h3><p>Sube el sillón. Degradado a máquina, volumen a tijera y lavado antes de rematar.</p></div></li>
+     <li><img src="pasos/3.webp" width="800" height="1000" loading="lazy" decoding="async" alt="El sillón reclinado con una toalla blanca humeante en el reposacabezas"><div><span class="min">Minuto 28</span><h3>Toalla caliente</h3><p>El respaldo baja, las piernas suben y la toalla ablanda la piel antes de la navaja.</p></div></li>
+     <li><img src="pasos/4.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Navaja abierta sobre el reposabrazos de cuero"><div><span class="min">Minuto 35</span><h3>Navaja</h3><p>Patillas y nuca, limpias y rectas. Cuchilla nueva para cada cliente.</p></div></li>
+     <li><img src="pasos/5.webp" width="800" height="1000" loading="lazy" decoding="async" alt="El sillón de frente, otra vez erguido"><div><span class="min">Minuto 45</span><h3>El espejo</h3><p>Te enseñamos la nuca y te decimos cómo peinarlo en casa. Si algo no te convence, se retoca.</p><a class="btn" href="#reservar" id="fin">Reservar mis 45 minutos</a></div></li>
+    </ol>
+   </div>
+  </div></section>
  </div>
- <ul class="menu" id="menu"></ul>
+</div>
+
+<section class="serv banda" id="servicios" aria-labelledby="t-serv"><div class="ancho">
+ <div class="cab"><h2 id="t-serv">Servicios <i>y precios</i></h2><p>Cada corte incluye lavado, toalla caliente y peinado.</p></div>
+ <div class="visor" id="visor" aria-hidden="true"><img src="fotos/corte-480.webp" srcset="fotos/corte-480.webp 480w, fotos/corte-960.webp 960w" sizes="(min-width: 900px) 420px, 1px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="si"><img src="fotos/degradado-480.webp" srcset="fotos/degradado-480.webp 480w, fotos/degradado-960.webp 960w" sizes="(min-width: 900px) 420px, 1px" width="960" height="1200" alt="" loading="lazy" decoding="async"><img src="fotos/barba-480.webp" srcset="fotos/barba-480.webp 480w, fotos/barba-960.webp 960w" sizes="(min-width: 900px) 420px, 1px" width="960" height="1200" alt="" loading="lazy" decoding="async"><img src="fotos/completo-480.webp" srcset="fotos/completo-480.webp 480w, fotos/completo-960.webp 960w" sizes="(min-width: 900px) 420px, 1px" width="960" height="1200" alt="" loading="lazy" decoding="async"><img src="fotos/nino-480.webp" srcset="fotos/nino-480.webp 480w, fotos/nino-960.webp 960w" sizes="(min-width: 900px) 420px, 1px" width="960" height="1200" alt="" loading="lazy" decoding="async"><img src="fotos/diseno-480.webp" srcset="fotos/diseno-480.webp 480w, fotos/diseno-960.webp 960w" sizes="(min-width: 900px) 420px, 1px" width="960" height="1200" alt="" loading="lazy" decoding="async"></div>
+ <ul class="carta" id="carta">
+  <li><a href="#reservar" data-servicio="corte"><img src="fotos/corte-480.webp" srcset="fotos/corte-480.webp 480w, fotos/corte-960.webp 960w" sizes="88px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="mini"><h3>Corte</h3><hr><b>18 €</b><span>A tijera, a máquina o mezcla. <em>45 min</em></span></a></li>
+  <li><a href="#reservar" data-servicio="degradado"><img src="fotos/degradado-480.webp" srcset="fotos/degradado-480.webp 480w, fotos/degradado-960.webp 960w" sizes="88px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="mini"><h3>Degradado</h3><hr><b>20 €</b><span>Bajo, medio o alto, con contornos a navaja. <em>45 min</em></span></a></li>
+  <li><a href="#reservar" data-servicio="barba"><img src="fotos/barba-480.webp" srcset="fotos/barba-480.webp 480w, fotos/barba-960.webp 960w" sizes="88px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="mini"><h3>Barba</h3><hr><b>14 €</b><span>Perfilado a navaja, aceite y toalla caliente. <em>30 min</em></span></a></li>
+  <li><a href="#reservar" data-servicio="completo"><img src="fotos/completo-480.webp" srcset="fotos/completo-480.webp 480w, fotos/completo-960.webp 960w" sizes="88px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="mini"><h3>Corte y barba</h3><hr><b>30 €</b><span>Los dos, sin levantarte del sillón. <em>75 min</em></span></a></li>
+  <li><a href="#reservar" data-servicio="nino"><img src="fotos/nino-480.webp" srcset="fotos/nino-480.webp 480w, fotos/nino-960.webp 960w" sizes="88px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="mini"><h3>Corte niño</h3><hr><b>14 €</b><span>Hasta 12 años. <em>30 min</em></span></a></li>
+  <li><a href="#reservar" data-extra="1"><img src="fotos/diseno-480.webp" srcset="fotos/diseno-480.webp 480w, fotos/diseno-960.webp 960w" sizes="88px" width="960" height="1200" alt="" loading="lazy" decoding="async" class="mini"><h3>Diseño</h3><hr><b><small>desde</small> 4 €</b><span>Líneas y dibujos a navaja. Se suma a cualquier corte. <em>+15 min</em></span></a></li>
+ </ul>
 </div></section>
 
-<section class="team band" id="equipo"><div class="in">
- <div>
-  <h2>El <i>equipo</i></h2>
-  <p>Tres barberos, cada uno con su especialidad. Elige con quién quieres tu cita.</p>
- </div>
- <ul class="crew" id="team"></ul>
+<section class="cortes" id="cortes" aria-labelledby="t-cortes">
+ <div class="ancho cab"><div><h2 id="t-cortes">Señala <i>el tuyo</i></h2><p>Elige uno y se apunta en tu cita. Así tu barbero ya sabe a qué vienes.</p></div>
+  <div class="flechas"><button type="button" data-mueve="-1" aria-label="Cortes anteriores"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></button><button type="button" data-mueve="1" aria-label="Más cortes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 3.5 14 10l-6.5 6.5"/></svg></button></div></div>
+ <ul class="tira" id="tira" tabindex="0" aria-label="Cortes">
+  <li><img src="fotos/rizo-480.webp" srcset="fotos/rizo-480.webp 480w, fotos/rizo-960.webp 960w" sizes="(min-width: 900px) 380px, 74vw" width="960" height="1280" alt="Hombre de perfil con el pelo rizado arriba y los lados degradados" loading="lazy" decoding="async"><h3>Rizo con degradado bajo</h3><button type="button" class="elige" data-corte="rizo" aria-pressed="false">Quiero este</button></li>
+  <li><img src="fotos/raya-480.webp" srcset="fotos/raya-480.webp 480w, fotos/raya-960.webp 960w" sizes="(min-width: 900px) 380px, 74vw" width="960" height="1280" alt="Barbero marcando la raya con peine y máquina" loading="lazy" decoding="async"><h3>Raya marcada</h3><button type="button" class="elige" data-corte="raya" aria-pressed="false">Quiero este</button></li>
+  <li><img src="fotos/nuca-480.webp" srcset="fotos/nuca-480.webp 480w, fotos/nuca-960.webp 960w" sizes="(min-width: 900px) 380px, 74vw" width="960" height="1280" alt="Nuca degradada vista en un espejo redondo con luz" loading="lazy" decoding="async"><h3>Nuca degradada</h3><button type="button" class="elige" data-corte="nuca" aria-pressed="false">Quiero este</button></li>
+  <li><img src="fotos/atras-480.webp" srcset="fotos/atras-480.webp 480w, fotos/atras-960.webp 960w" sizes="(min-width: 900px) 380px, 74vw" width="960" height="1280" alt="Hombre con barba y el pelo peinado hacia atrás" loading="lazy" decoding="async"><h3>Hacia atrás con barba</h3><button type="button" class="elige" data-corte="atras" aria-pressed="false">Quiero este</button></li>
+  <li><img src="fotos/textura-480.webp" srcset="fotos/textura-480.webp 480w, fotos/textura-960.webp 960w" sizes="(min-width: 900px) 380px, 74vw" width="960" height="1280" alt="Manos de barbero peinando un corte corto" loading="lazy" decoding="async"><h3>Corto con textura</h3><button type="button" class="elige" data-corte="textura" aria-pressed="false">Quiero este</button></li>
+ </ul>
+ <p class="ancho apuntado" id="apuntado" role="status"></p>
+</section>
+
+<section class="equipo banda" id="equipo" aria-labelledby="t-equipo"><div class="ancho">
+ <div class="cab"><h2 id="t-equipo">El <i>equipo</i></h2><p>Tres barberos, cada uno con lo suyo. Elige con quién o deja que te toque el primero libre.</p></div>
+ <ul class="gente">
+  <li><img src="fotos/alex-480.webp" srcset="fotos/alex-480.webp 480w, fotos/alex-960.webp 960w" sizes="(min-width: 900px) 380px, 42vw" width="960" height="1200" alt="Mano tatuada haciendo un degradado con la máquina" loading="lazy" decoding="async"><div><h3>Álex</h3><p>Degradados y diseños</p><p class="libre" data-libre="alex">Libra los miércoles</p><a href="#reservar" class="btn hueco" data-con="alex">Cita con Álex</a></div></li>
+  <li><img src="fotos/marcos-480.webp" srcset="fotos/marcos-480.webp 480w, fotos/marcos-960.webp 960w" sizes="(min-width: 900px) 380px, 42vw" width="960" height="1200" alt="Afeitado a navaja con la toalla sobre los ojos" loading="lazy" decoding="async"><div><h3>Marcos</h3><p>Barba y navaja</p><p class="libre" data-libre="marcos">Libra los martes</p><a href="#reservar" class="btn hueco" data-con="marcos">Cita con Marcos</a></div></li>
+  <li><img src="fotos/sergio-480.webp" srcset="fotos/sergio-480.webp 480w, fotos/sergio-960.webp 960w" sizes="(min-width: 900px) 380px, 42vw" width="960" height="1200" alt="Manos cortando a tijera y peine" loading="lazy" decoding="async"><div><h3>Sergio</h3><p>Cortes clásicos</p><p class="libre" data-libre="sergio"></p><a href="#reservar" class="btn hueco" data-con="sergio">Cita con Sergio</a></div></li>
+ </ul>
 </div></section>
 
-<section class="info band" id="horario"><div class="in">
- <div>
-  <h2>Horario</h2>
-  <table><tbody id="hours"></tbody></table>
- </div>
- <div>
-  <h2>Dónde <i>estamos</i></h2>
-  <p>Calle Ejemplo 12, Madrid</p>
-  <p>Teléfono y WhatsApp: 600 000 000</p>
-  <p class="demo">Datos de ejemplo: aquí van la dirección, el teléfono y el mapa de cada barbería.</p>
- </div>
+<section class="tienda banda" id="tienda" aria-labelledby="t-tienda"><div class="ancho">
+ <div class="cab"><h2 id="t-tienda">Para <i>casa</i></h2><p>Lo mismo que usamos en el sillón. Añádelo a tu cita y lo recoges ese día.</p></div>
+ <ul class="balda" tabindex="0" aria-label="Productos">
+  <li><img src="fotos/cera-480.webp" srcset="fotos/cera-480.webp 480w, fotos/cera-900.webp 900w" sizes="(min-width: 900px) 400px, 74vw" width="900" height="1125" alt="Lata negra de cera mate con etiqueta crema" loading="lazy" decoding="async"><div><h3>Cera mate</h3><b>14 €</b><p>Fijación media, sin brillo. 100 ml.</p><button type="button" class="elige" data-producto="cera" aria-pressed="false">Añadir a mi cita</button></div></li>
+  <li><img src="fotos/aceite-480.webp" srcset="fotos/aceite-480.webp 480w, fotos/aceite-900.webp 900w" sizes="(min-width: 900px) 400px, 74vw" width="900" height="1125" alt="Frasco ámbar con cuentagotas de aceite de barba" loading="lazy" decoding="async"><div><h3>Aceite de barba</h3><b>16 €</b><p>Argán y cedro. Con tres gotas basta. 50 ml.</p><button type="button" class="elige" data-producto="aceite" aria-pressed="false">Añadir a mi cita</button></div></li>
+  <li><img src="fotos/locion-480.webp" srcset="fotos/locion-480.webp 480w, fotos/locion-900.webp 900w" sizes="(min-width: 900px) 400px, 74vw" width="900" height="1125" alt="Botella acanalada de loción de afeitado" loading="lazy" decoding="async"><div><h3>Loción de afeitado</h3><b>18 €</b><p>Calma la piel. Huele a sándalo. 100 ml.</p><button type="button" class="elige" data-producto="locion" aria-pressed="false">Añadir a mi cita</button></div></li>
+ </ul>
 </div></section>
 
-<section class="book band" id="reservar"><div class="in">
- <h2>Tu próximo corte, <i>a un mensaje.</i></h2>
- <p>Escríbenos por WhatsApp con el día y el servicio y te confirmamos la hora.</p>
- <a class="btn" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20un%20corte">Reservar por WhatsApp</a>
+<section class="reserva banda" id="reservar" aria-labelledby="t-reserva"><div class="ancho">
+ <div class="cab"><h2 id="t-reserva">Tu próximo corte, <i>a un mensaje.</i></h2></div>
+ <noscript><p>Escríbenos por WhatsApp con el servicio, el día y la hora y te confirmamos.</p><a class="btn" href="https://wa.me/?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Barber%C3%ADa%20Ochenta.">Abrir WhatsApp</a></noscript>
+ <form class="ficha" id="ficha" autocomplete="on">
+  <button type="button" class="siempre" id="siempre" hidden></button>
+  <fieldset><legend>Qué te hacemos</legend><div class="op">
+   <label><input type="radio" name="servicio" value="corte" checked><span>Corte<small>18 € · 45 min</small></span></label>
+   <label><input type="radio" name="servicio" value="degradado"><span>Degradado<small>20 € · 45 min</small></span></label>
+   <label><input type="radio" name="servicio" value="barba"><span>Barba<small>14 € · 30 min</small></span></label>
+   <label><input type="radio" name="servicio" value="completo"><span>Corte y barba<small>30 € · 75 min</small></span></label>
+   <label><input type="radio" name="servicio" value="nino"><span>Corte niño<small>14 € · 30 min</small></span></label>
+   <label class="mas"><input type="checkbox" name="extra" value="1"><span>Con diseño<small>desde 4 € · +15 min</small></span></label>
+  </div></fieldset>
+  <fieldset><legend>Con quién</legend><div class="op quien">
+   <label><input type="radio" name="con" value="" checked><span>El primero libre</span></label>
+   <label><input type="radio" name="con" value="alex"><span><img src="fotos/alex-480.webp" srcset="fotos/alex-480.webp 480w, fotos/alex-960.webp 960w" sizes="44px" width="960" height="1200" alt="" loading="lazy" decoding="async">Álex</span></label>
+   <label><input type="radio" name="con" value="marcos"><span><img src="fotos/marcos-480.webp" srcset="fotos/marcos-480.webp 480w, fotos/marcos-960.webp 960w" sizes="44px" width="960" height="1200" alt="" loading="lazy" decoding="async">Marcos</span></label>
+   <label><input type="radio" name="con" value="sergio"><span><img src="fotos/sergio-480.webp" srcset="fotos/sergio-480.webp 480w, fotos/sergio-960.webp 960w" sizes="44px" width="960" height="1200" alt="" loading="lazy" decoding="async">Sergio</span></label>
+  </div></fieldset>
+  <fieldset><legend>Qué día</legend><div class="dias" id="dias"></div></fieldset>
+  <fieldset><legend>A qué hora</legend><div class="horas" id="horas"></div></fieldset>
+  <label class="nombre" for="nombre">A nombre de<input id="nombre" name="nombre" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="done" placeholder="Tu nombre"></label>
+ </form>
+ <aside class="tarjeta" id="tarjeta" aria-label="Tu cita">
+  <p class="membrete"><b>Ochenta</b><span>Barbería · Madrid</span></p>
+  <p class="cuando"><span id="c-dia">Elige día</span><strong id="c-hora">–</strong></p>
+  <p class="aviso" id="c-aviso" role="status"></p>
+  <dl id="c-datos"></dl>
+  <p class="total"><span>Se paga allí</span><b id="c-total"></b></p>
+  <a class="btn" id="pedir" href="https://wa.me/?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Barber%C3%ADa%20Ochenta." target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+  <p class="nota" id="c-nota">Se abre WhatsApp con el mensaje escrito. Te confirmamos nosotros.</p>
+  <div class="hecho" id="hecho" hidden><p>Falta que te confirmemos por WhatsApp. Este es tu mensaje:</p><blockquote id="mensaje"></blockquote><button type="button" class="btn hueco" id="calendario">Guardar en el calendario</button></div>
+  <p class="nota">Web de muestra: las horas libres son de ejemplo.</p>
+ </aside>
 </div></section>
 
-<footer><div class="in">
+<section class="donde banda" id="donde" aria-labelledby="t-donde"><div class="ancho">
+ <figure class="farol"><img src="fotos/poste-480.webp" srcset="fotos/poste-480.webp 480w, fotos/poste-960.webp 960w" sizes="(min-width: 900px) 420px, 100vw" width="960" height="1200" alt="Poste de barbero encendido de noche" loading="lazy" decoding="async"></figure>
+ <div class="sitio">
+  <h2 id="t-donde">Dónde <i>estamos</i></h2>
+  <p class="dir">Calle Ejemplo 12, Madrid</p>
+  <p class="cta"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%2C%20Espa%C3%B1a" target="_blank" rel="noopener">Cómo llegar</a><a class="btn hueco" href="https://wa.me/?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Barber%C3%ADa%20Ochenta." target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+  <table id="horario"><caption>Horario</caption><tbody>
+   <tr data-dia="lunes"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+   <tr data-dia="martes"><th scope="row">Martes</th><td>10:00 – 20:30</td></tr>
+   <tr data-dia="miércoles"><th scope="row">Miércoles</th><td>10:00 – 20:30</td></tr>
+   <tr data-dia="jueves"><th scope="row">Jueves</th><td>10:00 – 20:30</td></tr>
+   <tr data-dia="viernes"><th scope="row">Viernes</th><td>10:00 – 21:00</td></tr>
+   <tr data-dia="sábado"><th scope="row">Sábado</th><td>9:30 – 15:00</td></tr>
+   <tr data-dia="domingo"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+  </tbody></table>
+  <p class="avisos" id="avisos"></p>
+ </div>
+ <figure class="local"><img src="fotos/local-480.webp" srcset="fotos/local-480.webp 480w, fotos/local-960.webp 960w" sizes="(min-width: 900px) 380px, 100vw" width="960" height="1200" alt="Interior de la barbería, con dos sillones y suelo de damero" loading="lazy" decoding="async"><figcaption>Nos llamamos Ochenta por el sillón, que es de 1980. Lo restauramos pieza a pieza y sigue subiendo a pedal.</figcaption></figure>
+</div></section>
+
+<section class="dudas banda" aria-labelledby="t-dudas"><div class="ancho">
+ <h2 id="t-dudas">Antes <i>de venir</i></h2>
+ <div>
+  <details><summary>¿Puedo ir sin cita?</summary><p>Si hay un hueco libre, sí. Mira cuál es el próximo antes de salir de casa y te lo guardamos.</p></details>
+  <details><summary>¿Y si llego tarde?</summary><p>Te esperamos 10 minutos. Si vas a tardar más, escríbenos y lo movemos.</p></details>
+  <details><summary>¿Cómo cambio o anulo la cita?</summary><p>Contesta al mismo WhatsApp. No cuesta nada si avisas tres horas antes.</p></details>
+  <details><summary>¿Cómo se paga?</summary><p>En la barbería, al terminar: tarjeta, Bizum o efectivo.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer class="pie"><div class="ancho">
  <span>© Barbería Ochenta · Madrid</span>
- <span class="demo">Web de muestra: nombre, equipo y datos son de ejemplo.</span>
+ <span>Web de muestra: el nombre, el equipo, los precios y las horas libres son de ejemplo. Fotos de Pexels.</span>
 </div></footer>
 
-<script>
-{
-const wa=t=>"https://wa.me/34600000000?text="+encodeURIComponent(t);
-const menu=[["Corte","Tijera y máquina, a tu gusto.","18 €"],["Degradado","Skin fade o low fade con acabado a navaja.","20 €"],["Barba","Perfilado a navaja, aceite y toalla caliente.","14 €"],["Corte y barba","El ritual completo.","30 €"],["Corte niño","Hasta 12 años.","14 €"],["Diseño","Líneas y dibujos a navaja.","desde 4 €"]];
-document.getElementById("menu").innerHTML=menu.map(([n,d,p])=>`<li><h3>${n}</h3><hr><span class="p">${p}</span><small>${d}</small></li>`).join("");
-const team=[["Álex","Degradados y diseños"],["Marcos","Barba y navaja"],["Sergio","Cortes clásicos"]];
-document.getElementById("team").innerHTML=team.map(([n,s])=>`<li><div><h3>${n}</h3><span>${s}</span></div><a href="${wa("Hola, quiero cita con "+n)}">Cita con ${n} →</a></li>`).join("");
-const hrs=[["Lunes","Cerrado"],["Martes","10:00 – 20:30"],["Miércoles","10:00 – 20:30"],["Jueves","10:00 – 20:30"],["Viernes","10:00 – 21:00"],["Sábado","9:30 – 15:00"],["Domingo","Cerrado"]];
-const d=(new Date().getDay()+6)%7;
-document.getElementById("hours").innerHTML=hrs.map(([a,b],i)=>`<tr class="${i===d?"today":""}"><td>${a}${i===d?" · hoy":""}</td><td>${b}</td></tr>`).join("");
-}
-</script>
-<script type="module">
-// Sillón 3D (modelo de Blender copiado de la foto de referencia) que gira fluido en el navegador
-import * as THREE from "three";
-import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
-const stage=document.getElementById("stage"),canvas=document.getElementById("c");
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-// el visor de Claude no deja hacer fetch de data: URIs: montamos un GLB en memoria con el JSON y su binario
-const toGLB=j=>{const bin=Uint8Array.from(atob(j.buffers[0].uri.split(",")[1]),c=>c.charCodeAt(0));delete j.buffers[0].uri;
- let js=JSON.stringify(j);while(js.length%4)js+=" ";const jb=new TextEncoder().encode(js),bl=(bin.length+3)&~3,out=new Uint8Array(28+jb.length+bl),v=new DataView(out.buffer);
- v.setUint32(0,0x46546C67,true);v.setUint32(4,2,true);v.setUint32(8,out.length,true);v.setUint32(12,jb.length,true);v.setUint32(16,0x4E4F534A,true);out.set(jb,20);
- v.setUint32(20+jb.length,bl,true);v.setUint32(24+jb.length,0x004E4942,true);out.set(bin,28+jb.length);return out.buffer};
-try{
- const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,1.75));
- r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
- const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);
- // sala oscura con suelo de madera y focos, solo para los reflejos del cromo y el cuero
- const room=new THREE.Scene(),B=(w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);room.add(m);return m};
- const K=(k,t=1)=>new THREE.Color(k,k*(0.93+0.07*t),k*(0.82+0.18*t));
- B(12,.1,12,0,-.65,0,new THREE.Color(.075,.05,.036));for(let i=-9;i<10;i++)B(.03,.02,12,i*.55,-.59,0,new THREE.Color(.02,.013,.009)); // suelo
- B(12,.1,12,0,3.4,0,K(.05));B(12,4.2,.1,0,1.4,-5,K(.05));B(12,4.2,.1,0,1.4,6,K(.07));B(.1,4.2,12,-5,1.4,0,K(.05));B(.1,4.2,12,5,1.4,0,K(.05)); // techo y paredes
- for(const [x,z,ry] of [[-3,-4.9,0],[0,-4.9,0],[3,-4.9,0],[-4.9,-2.5,1.57],[-4.9,1,1.57],[4.9,-2.5,1.57],[4.9,1,1.57]])for(const y of [.35,2.2]){const m=B(2.2,.07,.08,x,y,z,K(.3));m.rotation.y=ry}
- B(3,.05,2,.2,3.3,.8,K(7));B(.5,.05,.5,-2.6,3.3,-1.4,K(9,.2));B(.5,.05,.5,2.6,3.3,-1.6,K(9,.2)); // focos de techo
- // cajas de luz: altas y que llegan casi al suelo, para que el cromo brille en vertical
- B(.1,3.2,1.9,-4.8,1.1,2.6,K(4.2));B(.1,3.2,.35,-4.8,1.1,.6,K(3));B(.1,3.2,1.2,4.8,1.1,2.4,K(4.2,.6));B(.1,3.2,.3,4.8,1.1,.2,K(3));
- B(2.6,2.6,.1,.6,1.5,5.8,K(2.6));B(.5,3.4,.1,-2.6,1.1,5.8,K(4,.5));B(.6,3.4,.1,3.4,1.1,5.8,K(3.4));B(5,1.5,.1,-1.6,2,-4.8,K(1.5));B(.1,1.5,4,-4.8,2,-2.6,K(1.1));B(.4,3.2,.1,-3.4,1.1,-4.8,K(3));B(.4,3.2,.1,3.4,1.1,-4.8,K(3));
- for(const [x,z,w,d] of [[-1.4,2.6,1.5,2.2],[1.5,2.7,1.8,1.9],[3.3,1,.8,2.4],[-2.9,.3,.6,2.2]])B(w,.02,d,x,-.585,z,new THREE.Color(.8,.7,.6)); // brillos de las ventanas en el suelo
- const cr=new THREE.WebGLCubeRenderTarget(512,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
- new THREE.CubeCamera(.1,20,cr).update(r,room);
- scene.environment=pm.fromCubemap(cr.texture).texture;scene.environmentIntensity=1;
- const cam=new THREE.PerspectiveCamera(35,960/1040,0.1,50);cam.position.set(1.5,1.46,2.1);cam.lookAt(-0.02,0.545,0.1); // mismo ángulo que la foto
- const key=new THREE.DirectionalLight(0xfff4e8,1.7);key.position.set(.6,3,1.6);
- const rim=new THREE.DirectionalLight(0xf2f3ff,1.0);rim.position.set(-2.4,2,-2.2);
- scene.add(key,rim);
- // suelo de madera que se funde con el fondo de la página (quieto: solo gira el sillón)
- {const c=document.createElement("canvas");c.width=c.height=1024;const g=c.getContext("2d");let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647;
-  for(let i=0;i<13;i++){const x=i*79;for(let y=-R()*400;y<1024;){const h=300+R()*380,t=.75+R()*.5;g.fillStyle=`rgb(${66*t},${39*t},${24*t})`;g.fillRect(x,y,79,h);
-   g.save();g.beginPath();g.rect(x,y,79,h);g.clip();for(let k=0;k<46;k++){g.strokeStyle=`rgba(${R()<.6?"18,8,4":"150,92,56"},${.05+R()*.16})`;g.lineWidth=.6+R()*2;const a=x+R()*79,w=(R()-.5)*14;g.beginPath();g.moveTo(a,y);g.bezierCurveTo(a+w,y+h*.3,a-w,y+h*.7,a+w*.4,y+h);g.stroke()}g.restore();
-   g.fillStyle="rgba(6,3,2,.9)";g.fillRect(x,y,79,2);g.fillRect(x,y,2,h);y+=h}}
-  g.globalCompositeOperation="destination-in";const f=g.createRadialGradient(512,512,60,512,512,505);f.addColorStop(0,"rgba(0,0,0,.9)");f.addColorStop(.35,"rgba(0,0,0,.62)");f.addColorStop(.7,"rgba(0,0,0,.16)");f.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=f;g.fillRect(0,0,1024,1024);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.45,2.45),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,color:new THREE.Color(2.6,2.5,2.45)}));
-  m.rotation.set(-Math.PI/2,0,.45);m.position.set(0,-.001,0);scene.add(m)}
- const pivot=new THREE.Group();scene.add(pivot);
- const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
- const ro=new ResizeObserver(size);ro.observe(stage);size();
- let angle=0,vel=0,down=null,visible=true;
- const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting});io.observe(stage);
- canvas.addEventListener("pointerdown",e=>{down=e.clientX;vel=0;canvas.setPointerCapture(e.pointerId)});
- canvas.addEventListener("pointermove",e=>{if(down===null)return;const d=(e.clientX-down)/stage.clientWidth*4;down=e.clientX;angle+=d;vel=d});
- const up=()=>{down=null};canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
- canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")vel=-0.08;if(e.key==="ArrowRight")vel=0.08});
- fetch("chair.json").then(x=>x.json()).then(j=>new GLTFLoader().parse(toGLB(j),"",g=>{
-  const m=g.scene;m.rotation.y=Math.PI;
-  const P={Leather:{color:0x161616,roughness:.4,envMapIntensity:1.1},Chrome:{color:0xe9e9ea,roughness:.045,metalness:1,envMapIntensity:1.25},Shell:{color:0xe6e3dc,roughness:.25,envMapIntensity:.9},Rubber:{color:0x0c0c0d,roughness:.5},Blue:{color:0x061a66,roughness:.35}};
-  // cada punto refleja la sala desde su sitio (si no, las caras planas de cromo salen de un solo color)
-  const local=sh=>{sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;").replace("#include <project_vertex>","#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;");
-   sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;").replace("#include <envmap_physical_pars_fragment>",THREE.ShaderChunk.envmap_physical_pars_fragment.replace("reflectVec = inverseTransformDirection( reflectVec, viewMatrix );",
-    "reflectVec = inverseTransformDirection( reflectVec, viewMatrix );\nvec3 pa=(vec3(4.75,3.9,5.75)-vWP)/reflectVec,pb=(vec3(-4.75,0.,-4.75)-vWP)/reflectVec,pm=max(pa,pb);reflectVec=vWP+reflectVec*min(min(pm.x,pm.y),pm.z)-vec3(0.,.6,0.);"))};
-  m.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;
-   if(n==="ShadowFloor"){o.material=new THREE.MeshBasicMaterial({map:o.material.map,transparent:true,depthWrite:false,color:0x000000});o.position.y+=0.002;o.renderOrder=1}
-   else o.material=new THREE.MeshStandardMaterial({...P[n],vertexColors:true,side:n==="Shell"?THREE.DoubleSide:THREE.FrontSide});if(n!=="ShadowFloor")o.material.onBeforeCompile=local});
-  pivot.add(m);
-  const clock=new THREE.Clock();let first=true,nf=0,tf=0;
-  const loop=()=>{requestAnimationFrame(loop);const raw=clock.getDelta(),dt=Math.min(raw,0.05);if(!visible&&!first)return;
-   // si el móvil va justo (menos de ~45 fps de media), baja la resolución del 3D en vez de ir a tirones
-   if(raw<0.4){nf++;tf+=raw}if(nf===40){if(tf/nf>0.022&&r.getPixelRatio()>0.8){r.setPixelRatio(Math.max(0.8,r.getPixelRatio()*0.75));size()}nf=tf=0}
-   if(down===null){vel*=0.93;angle+=vel+(still?0:dt*0.18)}
-   pivot.rotation.y=angle+(still?0:scrollY*0.0015);
-   r.render(scene,cam);if(first){first=false;stage.classList.add("live")}};
-  loop();
- },()=>{})).catch(()=>{});
-}catch(e){}
-</script>
+<div class="barra" id="barra"><a href="#servicios">Precios</a><a class="btn" href="#reservar" id="barra-ir">Reservar</a></div>
+<script type="application/json" id="negocio">{"muestra":true,"nombre":"Ochenta","tipo":"Barbería","ciudad":"Madrid","zona":"Europe/Madrid","url":"https://nicolasglezb-09.github.io/barberia-ochenta/","color":"#c9a46a","whatsapp":"","telefono":"","direccion":"Calle Ejemplo 12, Madrid","mapa":"Madrid, España","titulo":["El corte que","se nota."],"entrada":"Degradados a medida, barba a navaja y toalla caliente. 45 minutos solo para ti.","incluye":"Cada corte incluye lavado, toalla caliente y peinado.","historia":"Nos llamamos Ochenta por el sillón, que es de 1980. Lo restauramos pieza a pieza y sigue subiendo a pedal.","horario":{"lunes":"","martes":"10:00-20:30","miércoles":"10:00-20:30","jueves":"10:00-20:30","viernes":"10:00-21:00","sábado":"9:30-15:00","domingo":""},"dias_especiales":{"2026-12-24":"10:00-14:00","2026-12-31":"10:00-14:00","2027-01-05":"10:00-18:00","2027-12-24":"10:00-14:00","2027-12-31":"10:00-14:00"},"festivos":{"2026-12-25":"Navidad","2027-01-01":"Año Nuevo","2027-01-06":"Reyes","2027-03-19":"San José","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Día del Trabajo","2027-05-15":"San Isidro","2027-08-16":"La Asunción","2027-10-12":"Fiesta Nacional","2027-11-01":"Todos los Santos","2027-11-09":"La Almudena","2027-12-06":"Constitución","2027-12-08":"La Inmaculada","2027-12-25":"Navidad"},"citas":{"dias_a_la_vista":20,"cada_minutos":30,"antelacion_minutos":30},"servicios":[{"id":"corte","nombre":"Corte","precio":18,"minutos":45,"texto":"A tijera, a máquina o mezcla."},{"id":"degradado","nombre":"Degradado","precio":20,"minutos":45,"texto":"Bajo, medio o alto, con contornos a navaja."},{"id":"barba","nombre":"Barba","precio":14,"minutos":30,"texto":"Perfilado a navaja, aceite y toalla caliente."},{"id":"completo","nombre":"Corte y barba","precio":30,"minutos":75,"texto":"Los dos, sin levantarte del sillón."},{"id":"nino","nombre":"Corte niño","precio":14,"minutos":30,"texto":"Hasta 12 años."}],"extra":{"id":"diseno","nombre":"Diseño","precio":4,"minutos":15,"texto":"Líneas y dibujos a navaja. Se suma a cualquier corte."},"cortes":[{"id":"rizo","nombre":"Rizo con degradado bajo","servicio":"degradado","alt":"Hombre de perfil con el pelo rizado arriba y los lados degradados"},{"id":"raya","nombre":"Raya marcada","servicio":"degradado","alt":"Barbero marcando la raya con peine y máquina"},{"id":"nuca","nombre":"Nuca degradada","servicio":"degradado","alt":"Nuca degradada vista en un espejo redondo con luz"},{"id":"atras","nombre":"Hacia atrás con barba","servicio":"completo","alt":"Hombre con barba y el pelo peinado hacia atrás"},{"id":"textura","nombre":"Corto con textura","servicio":"corte","alt":"Manos de barbero peinando un corte corto"}],"equipo":[{"id":"alex","nombre":"Álex","oficio":"Degradados y diseños","libra":"miércoles","alt":"Mano tatuada haciendo un degradado con la máquina"},{"id":"marcos","nombre":"Marcos","oficio":"Barba y navaja","libra":"martes","alt":"Afeitado a navaja con la toalla sobre los ojos"},{"id":"sergio","nombre":"Sergio","oficio":"Cortes clásicos","libra":"","alt":"Manos cortando a tijera y peine"}],"productos":[{"id":"cera","nombre":"Cera mate","precio":14,"tamano":"100 ml","texto":"Fijación media, sin brillo.","alt":"Lata negra de cera mate con etiqueta crema"},{"id":"aceite","nombre":"Aceite de barba","precio":16,"tamano":"50 ml","texto":"Argán y cedro. Con tres gotas basta.","alt":"Frasco ámbar con cuentagotas de aceite de barba"},{"id":"locion","nombre":"Loción de afeitado","precio":18,"tamano":"100 ml","texto":"Calma la piel. Huele a sándalo.","alt":"Botella acanalada de loción de afeitado"}],"recorrido":[{"minuto":0,"titulo":"Te sientas","texto":"Primero hablamos: qué llevas, qué quieres y cuánto tiempo le dedicas por la mañana.","alt":"Sillón de barbero de cuero negro y cromo, listo para sentarse"},{"minuto":5,"titulo":"El corte","texto":"Sube el sillón. Degradado a máquina, volumen a tijera y lavado antes de rematar.","alt":"El sillón visto por detrás, elevado sobre su columna"},{"minuto":28,"titulo":"Toalla caliente","texto":"El respaldo baja, las piernas suben y la toalla ablanda la piel antes de la navaja.","alt":"El sillón reclinado con una toalla blanca humeante en el reposacabezas"},{"minuto":35,"titulo":"Navaja","texto":"Patillas y nuca, limpias y rectas. Cuchilla nueva para cada cliente.","alt":"Navaja abierta sobre el reposabrazos de cuero"},{"minuto":45,"titulo":"El espejo","texto":"Te enseñamos la nuca y te decimos cómo peinarlo en casa. Si algo no te convence, se retoca.","alt":"El sillón de frente, otra vez erguido"}],"preguntas":[{"p":"¿Puedo ir sin cita?","r":"Si hay un hueco libre, sí. Mira cuál es el próximo antes de salir de casa y te lo guardamos."},{"p":"¿Y si llego tarde?","r":"Te esperamos 10 minutos. Si vas a tardar más, escríbenos y lo movemos."},{"p":"¿Cómo cambio o anulo la cita?","r":"Contesta al mismo WhatsApp. No cuesta nada si avisas tres horas antes."},{"p":"¿Cómo se paga?","r":"En la barbería, al terminar: tarjeta, Bizum o efectivo."}]}</script>
+<script type="module" src="app-SKEBZZNM.js"></script>
 </body>
 </html>
